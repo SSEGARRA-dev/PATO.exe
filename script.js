@@ -62,7 +62,30 @@ const intrusos = {
 
     // DAY_08
     "775": { dia: 8, nivell: 0 },
-    "319": { dia: 8, nivell: 1 }
+    "319": { dia: 8, nivell: 1 },
+
+    // DAY_09
+    "885": { dia: 9, nivell: 2 },
+    "655": { dia: 9, nivell: 3 },
+    "875": { dia: 9, nivell: 0 },
+    "761": { dia: 9, nivell: 1 },
+
+    // DAY_10
+    "583": { dia: 10, nivell: 1 },
+    "214": { dia: 10, nivell: 3 },
+    "907": { dia: 10, nivell: 2 },
+    "368": { dia: 10, nivell: 0 },
+    "721": { dia: 10, nivell: 2 },
+
+    // DAY_11
+    "045": { dia: 11, nivell: 1 },
+    "026": { dia: 11, nivell: 3 },
+    "633": { dia: 11, nivell: 2 },
+    "292": { dia: 11, nivell: 0 },
+    "937": { dia: 11, nivell: 3 },
+    "743": { dia: 11, nivell: 1 },
+    "672": { dia: 11, nivell: 0 }
+};
 };
 
 // Noms dels nivells de classificació
