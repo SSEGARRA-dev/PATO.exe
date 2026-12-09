@@ -85,7 +85,7 @@ const intrusos = {
     "937": { dia: 11, nivell: 3 },
     "743": { dia: 11, nivell: 1 },
     "672": { dia: 11, nivell: 0 }
-};
+
 };
 
 // Noms dels nivells de classificació
