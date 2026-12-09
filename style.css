@@ -393,3 +393,163 @@ input:focus {
         font-size: 13px;
     }
 }
+
+/* ===================================== */
+/* DAY_10 - RECOVERY PROTOCOL            */
+/* ===================================== */
+
+
+/* AVISOS D'ERROR */
+
+.avis-error {
+    color: #ff6666;
+    font-weight: bold;
+    text-shadow: 0 0 8px #882222;
+}
+
+
+/* BOTÓ DE LA MISSIÓ DAY_10 */
+
+.boto-error {
+    color: #ff6666;
+    border-color: #ff6666;
+}
+
+.boto-error:hover {
+    background-color: #ff6666;
+    color: #050b06;
+}
+
+
+/* CAMP DE LA CONTRASENYA */
+
+#clau-recovery10 {
+    width: 140px;
+    font-size: 22px;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+
+/* FORMULARI D'AUTENTICACIÓ */
+
+#formulari-recovery10 {
+    margin-top: 25px;
+}
+
+
+/* AJUDA PER A EXECUTAR PYTHON */
+
+.ajuda-recovery {
+    font-size: 12px;
+    color: #a3b8a8;
+}
+
+
+/* RESULTATS DE L'AUTENTICACIÓ */
+
+#resultat-recovery10 {
+    margin-top: 20px;
+    color: #f2cf83;
+    font-weight: bold;
+}
+
+
+/* TARGETES DE RECLASSIFICACIÓ */
+
+.reclassificacio {
+    background-color: #09140c;
+    border: 1px solid #397b47;
+    border-left: 4px solid #ff6666;
+    padding: 15px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.reclassificacio h3 {
+    color: #7fff95;
+    margin-top: 0;
+}
+
+.reclassificacio p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+
+/* NOVA DESTINACIÓ DE L'INTRÚS */
+
+.nova-destinacio {
+    color: #7fff95;
+    font-weight: bold;
+    background-color: #102719;
+    padding: 10px;
+}
+
+
+/* BOTÓ DE CONFIRMACIÓ */
+
+#boto-confirmar-reclassificacio10 {
+    border-color: #f2cf83;
+    color: #f2cf83;
+    margin-top: 20px;
+}
+
+#boto-confirmar-reclassificacio10:hover {
+    background-color: #f2cf83;
+    color: #050b06;
+}
+
+
+/* PISTES RECUPERADES */
+
+.pista-recuperada {
+    background-color: #09140c;
+    border: 1px solid #397b47;
+    border-left: 4px solid #7fff95;
+    padding: 15px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.pista-recuperada h3 {
+    color: #7fff95;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 0;
+}
+
+.pista-recuperada p {
+    color: #c4f5ce;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* ADAPTACIÓ A DISPOSITIUS MÒBILS */
+
+@media (max-width: 600px) {
+
+    #formulari-recovery10 {
+        flex-direction: column;
+    }
+
+    #clau-recovery10 {
+        width: 140px;
+    }
+
+    .reclassificacio,
+    .pista-recuperada {
+        padding: 12px;
+    }
+
+    .pista-recuperada p {
+        font-size: 14px;
+    }
+
+    #boto-confirmar-reclassificacio10 {
+        width: 100%;
+        white-space: normal;
+    }
+
+}

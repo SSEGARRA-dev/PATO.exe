@@ -1,17 +1,21 @@
 // =====================================
-// PATO.exe - SISTEMA DE CONTROL V3
+// PATO.exe - SISTEMA DE CONTROL V6
 // =====================================
 
-// CONFIGURACIÓ
 
-// Desembre és el mes 11 en JavaScript
+// =====================================
+// CONFIGURACIÓ
+// =====================================
+
 const dataInici = new Date(2026, 11, 1, 0, 0, 0);
 
 // Canviar a false abans de publicar
 const modeProva = false;
 
-// Data d'activació de la missió DAY_04
+// Dates d'activació de les missions especials
 const dataMissio04 = new Date(2026, 11, 4, 0, 0, 0);
+const dataMissio10 = new Date(2026, 11, 10, 0, 0, 0);
+
 
 // =====================================
 // BASE DE DADES D'INTRUSOS
@@ -88,7 +92,10 @@ const intrusos = {
 
 };
 
-// Noms dels nivells de classificació
+
+// =====================================
+// NIVELLS DE CLASSIFICACIÓ
+// =====================================
 
 const nomsNivells = {
     0: "PENDENT DE CLASSIFICAR",
@@ -99,10 +106,45 @@ const nomsNivells = {
 
 
 // =====================================
+// DAY_10 - RECLASSIFICACIONS
+// =====================================
+
+const reclassificacions10 = {
+
+    "323": 2,
+    "865": 3,
+    "010": 1,
+    "407": 1,
+    "575": 3
+
+};
+
+
+// =====================================
+// DAY_10 - PISTES
+// =====================================
+
+const pistes10 = [
+
+    "Entre instruments que acompanyen cada menjar.",
+
+    "Allà on la foscor deixa de tindre poder.",
+
+    "On el foc és convidat a les celebracions.",
+
+    "Entre objectes que no compartixen cap categoria aparent.",
+
+    "On comença el ritual de cada matí."
+
+];
+
+
+// =====================================
 // EMMAGATZEMATGE DE DADES
 // =====================================
 
-// Separar les dades de prova de les dades reals
+// IMPORTANT:
+// No modificar les claus de les captures anteriors.
 
 const clauCaptures = modeProva
     ? "capturesPATO_PROVA_V2"
@@ -115,6 +157,14 @@ const clauClassificacions = modeProva
 const clauHistorial = modeProva
     ? "historialPATO_PROVA_V2"
     : "historialPATO_REAL_V2";
+
+
+// Nova clau per guardar el progrés del DAY_10
+
+const clauMissio10 = modeProva
+    ? "missio10PATO_PROVA"
+    : "missio10PATO_REAL";
+
 
 // Recuperar les dades guardades
 
@@ -129,6 +179,17 @@ let classificacions = JSON.parse(
 let historial = JSON.parse(
     localStorage.getItem(clauHistorial)
 ) || [];
+
+
+// Estat de la missió DAY_10
+
+let estatMissio10 = JSON.parse(
+    localStorage.getItem(clauMissio10)
+) || {
+    autenticada: false,
+    completada: false
+};
+
 
 // Pantalla que està oberta
 
@@ -155,14 +216,18 @@ function guardarDades() {
         clauHistorial,
         JSON.stringify(historial)
     );
+
+    localStorage.setItem(
+        clauMissio10,
+        JSON.stringify(estatMissio10)
+    );
+
 }
 
 
 // =====================================
-// MISSIONS ESPECIALS
+// DISPONIBILITAT DE LES MISSIONS
 // =====================================
-
-// Comprovar si la missió DAY_04 està disponible
 
 function missio04Disponible() {
 
@@ -171,24 +236,43 @@ function missio04Disponible() {
     }
 
     return new Date() >= dataMissio04;
+
 }
 
 
-// Actualitzar el menú de missions
+function missio10Disponible() {
+
+    if (modeProva) {
+        return true;
+    }
+
+    return new Date() >= dataMissio10;
+
+}
+
+
+// =====================================
+// ACTUALITZAR MENÚ DE MISSIONS
+// =====================================
 
 function actualitzarMissions() {
 
-    const botoArxius = document.getElementById(
-        "boto-arxius"
-    );
+    const botoArxius =
+        document.getElementById("boto-arxius");
 
-    const avisMissio = document.getElementById(
-        "avis-missio"
-    );
+    const avisMissio =
+        document.getElementById("avis-missio");
+
+    const botoMissio10 =
+        document.getElementById("boto-missio10");
+
+    const avisMissio10 =
+        document.getElementById("avis-missio10");
+
+
+    // DAY_04
 
     if (missio04Disponible()) {
-
-        // Mostrar el botó i l'avís de nova missió
 
         botoArxius.hidden = false;
 
@@ -196,12 +280,52 @@ function actualitzarMissions() {
 
     } else {
 
-        // Ocultar el botó i l'avís
-
         botoArxius.hidden = true;
 
         avisMissio.classList.add("oculta");
+
     }
+
+
+    // DAY_10
+
+    if (missio10Disponible()) {
+
+        botoMissio10.hidden = false;
+
+        avisMissio10.classList.remove("oculta");
+
+
+        if (estatMissio10.completada) {
+
+            avisMissio10.textContent =
+                "DAY_10: RECOVERY COMPLETED";
+
+            avisMissio10.classList.remove("avis-error");
+
+            botoMissio10.textContent =
+                "[ 04 ] RECOVERY REPORT";
+
+        } else if (estatMissio10.autenticada) {
+
+            avisMissio10.textContent =
+                "WARNING: RECLASSIFICATION REQUIRED";
+
+        } else {
+
+            avisMissio10.textContent =
+                "ERROR 403: AUTHENTICATION REQUIRED";
+
+        }
+
+    } else {
+
+        botoMissio10.hidden = true;
+
+        avisMissio10.classList.add("oculta");
+
+    }
+
 }
 
 
@@ -212,40 +336,70 @@ function actualitzarMissions() {
 function mostrarPantalla(nomPantalla) {
 
     // Impedir l'accés abans de l'activació
-    // quan el programa està en mode real
 
     if (!modeProva && new Date() < dataInici) {
+
         nomPantalla = "pantalla-inici";
+
     }
 
-    // Impedir l'accés a la missió DAY_04
-    // abans de la seua activació
+
+    // Protegir la missió DAY_04
 
     if (
         nomPantalla === "pantalla-arxius" &&
         !missio04Disponible()
     ) {
+
         nomPantalla = "pantalla-menu";
+
     }
+
+
+    // Protegir la missió DAY_10
+
+    if (
+        nomPantalla === "pantalla-missio10" &&
+        !missio10Disponible()
+    ) {
+
+        nomPantalla = "pantalla-menu";
+
+    }
+
 
     // Ocultar totes les pantalles
 
-    document.querySelectorAll("main > section").forEach(
-        function(pantalla) {
+    document.querySelectorAll("main > section")
+        .forEach(function(pantalla) {
+
             pantalla.classList.add("oculta");
-        }
-    );
+
+        });
+
 
     // Mostrar la pantalla seleccionada
 
     document.getElementById(nomPantalla)
         .classList.remove("oculta");
 
+
     pantallaActual = nomPantalla;
+
 
     actualitzarCaptures();
 
     actualitzarMissions();
+
+
+    // Recuperar el progrés de la missió DAY_10
+
+    if (nomPantalla === "pantalla-missio10") {
+
+        actualitzarMissio10();
+
+    }
+
 }
 
 
@@ -256,22 +410,25 @@ function mostrarPantalla(nomPantalla) {
 function actualitzarCompteEnrere() {
 
     const ara = new Date();
+
     const diferencia = dataInici - ara;
 
-    // Comprovar si hi ha noves missions disponibles
 
     actualitzarMissions();
 
-    // Quan arriba l'1 de desembre
 
     if (diferencia <= 0) {
 
         if (pantallaActual === "pantalla-inici") {
+
             mostrarPantalla("pantalla-menu");
+
         }
 
         return;
+
     }
+
 
     const dies = Math.floor(
         diferencia / (1000 * 60 * 60 * 24)
@@ -289,6 +446,7 @@ function actualitzarCompteEnrere() {
         (diferencia / 1000) % 60
     );
 
+
     document.getElementById("dies").textContent =
         String(dies).padStart(2, "0");
 
@@ -300,6 +458,7 @@ function actualitzarCompteEnrere() {
 
     document.getElementById("segons").textContent =
         String(segons).padStart(2, "0");
+
 }
 
 
@@ -309,24 +468,27 @@ function actualitzarCompteEnrere() {
 
 function intrusDisponible(codi) {
 
-    // En mode de proves tots estan disponibles
-
     if (modeProva) {
+
         return true;
+
     }
 
-    // Data d'activació de l'intrús
 
     const dataActivacio = new Date(
+
         2026,
         11,
         intrusos[codi].dia,
         0,
         0,
         0
+
     );
 
+
     return new Date() >= dataActivacio;
+
 }
 
 
@@ -336,17 +498,19 @@ function intrusDisponible(codi) {
 
 function obtenirNivell(codi) {
 
-    // Si l'intrús ha sigut classificat o reclassificat
+    if (
+        Object.prototype.hasOwnProperty.call(
+            classificacions, codi
+        )
+    ) {
 
-    if (Object.prototype.hasOwnProperty.call(
-        classificacions, codi
-    )) {
         return classificacions[codi];
+
     }
 
-    // Si encara conserva la classificació inicial
 
     return intrusos[codi].nivell;
+
 }
 
 
@@ -356,12 +520,14 @@ function obtenirNivell(codi) {
 
 function verificarIntrus() {
 
-    const camp = document.getElementById("codi-intrus");
+    const camp =
+        document.getElementById("codi-intrus");
+
     const codi = camp.value.trim();
 
-    const resultat = document.getElementById(
-        "resultat-registre"
-    );
+    const resultat =
+        document.getElementById("resultat-registre");
+
 
     // Comprovar que el sistema està actiu
 
@@ -371,9 +537,11 @@ function verificarIntrus() {
             "ERROR: SISTEMA ENCARA NO ACTIVAT";
 
         return;
+
     }
 
-    // Comprovar que el codi té tres xifres
+
+    // Comprovar el format de l'identificador
 
     if (!/^\d{3}$/.test(codi)) {
 
@@ -381,21 +549,27 @@ function verificarIntrus() {
             "ERROR: INTRODUEIX UN IDENTIFICADOR DE 3 XIFRES";
 
         return;
+
     }
+
 
     // Comprovar si l'intrús existix
 
-    if (!Object.prototype.hasOwnProperty.call(
-        intrusos, codi
-    )) {
+    if (
+        !Object.prototype.hasOwnProperty.call(
+            intrusos, codi
+        )
+    ) {
 
         resultat.textContent =
             "ERROR: IDENTIFICADOR DESCONEGUT";
 
         return;
+
     }
 
-    // Comprovar si pertany a una missió activa
+
+    // Comprovar si la data està autoritzada
 
     if (!intrusDisponible(codi)) {
 
@@ -404,7 +578,26 @@ function verificarIntrus() {
             "DEIXA'L EXACTAMENT ON L'HAS TROBAT.";
 
         return;
+
     }
+
+
+    // Impedir captures del DAY_10
+    // abans de completar la missió
+
+    if (
+        intrusos[codi].dia === 10 &&
+        !estatMissio10.completada
+    ) {
+
+        resultat.textContent =
+            "ERROR 403: ACCESS DENIED. " +
+            "COMPLETA EL RECOVERY PROTOCOL.";
+
+        return;
+
+    }
+
 
     // Comprovar duplicats
 
@@ -414,29 +607,58 @@ function verificarIntrus() {
             "WARNING: INTRÚS JA REGISTRAT";
 
         return;
+
     }
+
 
     // Guardar la captura
 
     captures.push(codi);
 
+
     // Assignar classificació inicial
 
-    const nivell = intrusos[codi].nivell;
+    let nivell = intrusos[codi].nivell;
+
+
+    // Si la missió DAY_10 ja està completada
+    // aplicar la nova classificació als intrusos
+    // antics que encara no s'havien capturat.
+
+    if (
+        estatMissio10.completada &&
+        Object.prototype.hasOwnProperty.call(
+            reclassificacions10, codi
+        )
+    ) {
+
+        nivell = reclassificacions10[codi];
+
+    }
+
 
     classificacions[codi] = nivell;
+
 
     // Registrar la captura en l'historial
 
     historial.push({
+
         codi: codi,
+
         accio: "CAPTURA",
+
         data: new Date().toISOString(),
+
         nivellAnterior: null,
+
         nivellNou: nivell
+
     });
 
+
     guardarDades();
+
 
     // Mostrar les instruccions de classificació
 
@@ -453,11 +675,14 @@ function verificarIntrus() {
             "CAPTURA VALIDADA. DESTINACIÓ: " +
             nomsNivells[nivell] +
             " | NIVELL " + nivell;
+
     }
+
 
     actualitzarCaptures();
 
     camp.value = "";
+
 }
 
 
@@ -467,53 +692,67 @@ function verificarIntrus() {
 
 function reclassificarIntrus(codi, nouNivell) {
 
-    // Comprovar que l'intrús existix
+    if (
+        !Object.prototype.hasOwnProperty.call(
+            intrusos, codi
+        )
+    ) {
 
-    if (!Object.prototype.hasOwnProperty.call(
-        intrusos, codi
-    )) {
         return false;
+
     }
 
-    // Comprovar que ja ha sigut capturat
 
     if (!captures.includes(codi)) {
+
         return false;
+
     }
 
-    // Comprovar que el nivell és vàlid
 
     if (![0, 1, 2, 3].includes(nouNivell)) {
+
         return false;
+
     }
+
 
     const nivellAnterior = obtenirNivell(codi);
 
-    // Evitar moviments innecessaris
+
+    // Evitar reclassificacions duplicades
 
     if (nivellAnterior === nouNivell) {
+
         return false;
+
     }
 
-    // Assignar la nova classificació
 
     classificacions[codi] = nouNivell;
 
-    // Registrar el moviment en l'historial
 
     historial.push({
+
         codi: codi,
+
         accio: "RECLASSIFICACIÓ",
+
         data: new Date().toISOString(),
+
         nivellAnterior: nivellAnterior,
+
         nivellNou: nouNivell
+
     });
+
 
     guardarDades();
 
     actualitzarCaptures();
 
     return true;
+
 }
 
 
@@ -523,23 +762,36 @@ function reclassificarIntrus(codi, nouNivell) {
 
 function actualitzarCaptures() {
 
-    document.getElementById("total-registrats").textContent =
+    document.getElementById(
+        "total-registrats"
+    ).textContent =
         "CAPTURES REGISTRADES: " + captures.length;
 
+
     let nivell1 = [];
+
     let nivell2 = [];
+
     let nivell3 = [];
+
     let pendents = [];
+
 
     captures.forEach(function(codi) {
 
-        if (!Object.prototype.hasOwnProperty.call(
-            intrusos, codi
-        )) {
+        if (
+            !Object.prototype.hasOwnProperty.call(
+                intrusos, codi
+            )
+        ) {
+
             return;
+
         }
 
+
         const nivell = obtenirNivell(codi);
+
 
         if (nivell === 1) {
 
@@ -556,24 +808,498 @@ function actualitzarCaptures() {
         } else if (nivell === 0) {
 
             pendents.push(codi);
+
         }
+
     });
+
 
     document.getElementById("nivell-1").textContent =
         nivell1.length + " INTRUSOS | ID: " +
         (nivell1.join(", ") || "—");
 
+
     document.getElementById("nivell-2").textContent =
         nivell2.length + " INTRUSOS | ID: " +
         (nivell2.join(", ") || "—");
+
 
     document.getElementById("nivell-3").textContent =
         nivell3.length + " INTRUSOS | ID: " +
         (nivell3.join(", ") || "—");
 
+
     document.getElementById("nivell-0").textContent =
         pendents.length + " PENDENTS | ID: " +
         (pendents.join(", ") || "—");
+
+}
+
+
+// =====================================
+// DAY_10 - CALCULAR RECOVERY KEY
+// =====================================
+
+function calcularClauRecovery10() {
+
+    let anomalia = 0;
+
+    let aillament = 0;
+
+    let quarantena = 0;
+
+    let pendents = 0;
+
+
+    captures.forEach(function(codi) {
+
+        // Ignorar identificadors desconeguts
+
+        if (
+            !Object.prototype.hasOwnProperty.call(
+                intrusos, codi
+            )
+        ) {
+
+            return;
+
+        }
+
+
+        // Utilitzar únicament els intrusos
+        // recuperats fins al DAY_09
+
+        if (intrusos[codi].dia > 9) {
+
+            return;
+
+        }
+
+
+        const nivell = obtenirNivell(codi);
+
+        const numero = Number(codi);
+
+
+        if (nivell === 3) {
+
+            anomalia += numero;
+
+        } else if (nivell === 2) {
+
+            aillament += numero;
+
+        } else if (nivell === 1) {
+
+            quarantena += numero;
+
+        } else if (nivell === 0) {
+
+            pendents += numero;
+
+        }
+
+    });
+
+
+    // Mateixa fórmula que recovery.py
+
+    const clau = (
+
+        anomalia * 3 +
+
+        aillament * 2 +
+
+        quarantena +
+
+        pendents * 4
+
+    ) % 1000000;
+
+
+    // La contrasenya ha de tindre sis xifres
+
+    return String(clau).padStart(6, "0");
+
+}
+
+
+// =====================================
+// DAY_10 - VALIDAR AUTENTICACIÓ
+// =====================================
+
+function autenticarMissio10() {
+
+    if (!missio10Disponible()) {
+
+        return;
+
+    }
+
+
+    if (estatMissio10.autenticada) {
+
+        actualitzarMissio10();
+
+        return;
+
+    }
+
+
+    const camp =
+        document.getElementById("clau-recovery10");
+
+    const resultat =
+        document.getElementById("resultat-recovery10");
+
+    const clauIntroduida = camp.value.trim();
+
+
+    // Comprovar format
+
+    if (!/^\d{6}$/.test(clauIntroduida)) {
+
+        resultat.textContent =
+            "ERROR: INVALID KEY FORMAT";
+
+        return;
+
+    }
+
+
+    // Comprovar que hi ha captures registrades
+
+    const capturesAnteriors = captures.filter(
+        function(codi) {
+
+            return intrusos[codi] &&
+                intrusos[codi].dia <= 9;
+
+        }
+    );
+
+
+    if (capturesAnteriors.length === 0) {
+
+        resultat.textContent =
+            "ERROR: NO CAPTURES AVAILABLE. " +
+            "REGISTRA ELS INTRUSOS RECUPERATS.";
+
+        return;
+
+    }
+
+
+    // Calcular la contrasenya correcta
+
+    const clauCorrecta = calcularClauRecovery10();
+
+
+    if (clauIntroduida !== clauCorrecta) {
+
+        resultat.textContent =
+            "ERROR: INVALID RECOVERY KEY. " +
+            "COMPROVA LES DADES I CLASSIFICACIONS.";
+
+        return;
+
+    }
+
+
+    // Autenticació correcta
+
+    estatMissio10.autenticada = true;
+
+
+    guardarDades();
+
+
+    camp.value = "";
+
+
+    actualitzarMissio10();
+
+    actualitzarMissions();
+
+}
+
+
+// =====================================
+// DAY_10 - MOSTRAR RECLASSIFICACIONS
+// =====================================
+
+function mostrarReclassificacions10() {
+
+    const llista = document.getElementById(
+        "llista-reclassificacions10"
+    );
+
+
+    llista.innerHTML = "";
+
+
+    Object.keys(reclassificacions10)
+        .forEach(function(codi) {
+
+            const nouNivell =
+                reclassificacions10[codi];
+
+
+            const bloc =
+                document.createElement("div");
+
+            bloc.classList.add("reclassificacio");
+
+
+            const titol =
+                document.createElement("h3");
+
+            titol.textContent =
+                "INTRUS_ID: " + codi;
+
+
+            const origen =
+                document.createElement("p");
+
+            const destinacio =
+                document.createElement("p");
+
+
+            if (captures.includes(codi)) {
+
+                origen.textContent =
+                    "ORIGEN: " +
+                    nomsNivells[obtenirNivell(codi)];
+
+            } else {
+
+                origen.textContent =
+                    "ORIGEN: INTRÚS NO RECUPERAT";
+
+            }
+
+
+            destinacio.textContent =
+                "NOVA DESTINACIÓ: " +
+                nomsNivells[nouNivell];
+
+
+            destinacio.classList.add(
+                "nova-destinacio"
+            );
+
+
+            bloc.appendChild(titol);
+
+            bloc.appendChild(origen);
+
+            bloc.appendChild(destinacio);
+
+
+            // Si encara no està capturat,
+            // informar de la classificació futura
+
+            if (!captures.includes(codi)) {
+
+                const avis =
+                    document.createElement("p");
+
+                avis.textContent =
+                    "La nova classificació s'aplicarà " +
+                    "quan es registre l'intrús.";
+
+                bloc.appendChild(avis);
+
+            }
+
+
+            llista.appendChild(bloc);
+
+        });
+
+}
+
+
+// =====================================
+// DAY_10 - CONFIRMAR RECLASSIFICACIÓ
+// =====================================
+
+function confirmarReclassificacio10() {
+
+    if (!missio10Disponible()) {
+
+        return;
+
+    }
+
+
+    if (!estatMissio10.autenticada) {
+
+        return;
+
+    }
+
+
+    // Evitar executar la missió dues vegades
+
+    if (estatMissio10.completada) {
+
+        actualitzarMissio10();
+
+        return;
+
+    }
+
+
+    const confirmacio = confirm(
+
+        "CONFIRMES QUE HAS REALITZAT " +
+
+        "ELS TRASLLATS FÍSICS DELS INTRUSOS?"
+
+    );
+
+
+    if (!confirmacio) {
+
+        return;
+
+    }
+
+
+    // Aplicar les noves classificacions
+
+    Object.keys(reclassificacions10)
+        .forEach(function(codi) {
+
+            if (captures.includes(codi)) {
+
+                reclassificarIntrus(
+
+                    codi,
+
+                    reclassificacions10[codi]
+
+                );
+
+            }
+
+        });
+
+
+    // Marcar la missió com a completada
+
+    estatMissio10.completada = true;
+
+
+    guardarDades();
+
+
+    actualitzarCaptures();
+
+    actualitzarMissio10();
+
+    actualitzarMissions();
+
+}
+
+
+// =====================================
+// DAY_10 - MOSTRAR PISTES
+// =====================================
+
+function mostrarPistes10() {
+
+    const llista =
+        document.getElementById("llista-pistes10");
+
+
+    llista.innerHTML = "";
+
+
+    pistes10.forEach(function(pista, index) {
+
+        const bloc =
+            document.createElement("div");
+
+        bloc.classList.add("pista-recuperada");
+
+
+        const titol =
+            document.createElement("h3");
+
+        titol.textContent =
+            "LOCATION_DATA_" +
+            String(index + 1).padStart(2, "0");
+
+
+        const text =
+            document.createElement("p");
+
+        text.textContent = pista;
+
+
+        bloc.appendChild(titol);
+
+        bloc.appendChild(text);
+
+
+        llista.appendChild(bloc);
+
+    });
+
+}
+
+
+// =====================================
+// DAY_10 - CONTROL DE LES TRES FASES
+// =====================================
+
+function actualitzarMissio10() {
+
+    const faseAutenticacio =
+        document.getElementById("fase-autenticacio10");
+
+    const faseReclassificacio =
+        document.getElementById("fase-reclassificacio10");
+
+    const fasePistes =
+        document.getElementById("fase-pistes10");
+
+
+    // Ocultar totes les fases
+
+    faseAutenticacio.classList.add("oculta");
+
+    faseReclassificacio.classList.add("oculta");
+
+    fasePistes.classList.add("oculta");
+
+
+    if (estatMissio10.completada) {
+
+        // FASE 3: pistes desbloquejades
+
+        mostrarPistes10();
+
+        fasePistes.classList.remove("oculta");
+
+    } else if (estatMissio10.autenticada) {
+
+        // FASE 2: reclassificació
+
+        mostrarReclassificacions10();
+
+        faseReclassificacio.classList.remove("oculta");
+
+    } else {
+
+        // FASE 1: autenticació
+
+        faseAutenticacio.classList.remove("oculta");
+
+    }
+
 }
 
 
@@ -586,28 +1312,81 @@ function reiniciarProves() {
     // No permetre reiniciar les captures reals
 
     if (!modeProva) {
+
         return;
+
     }
 
+
     captures = [];
+
     classificacions = {};
+
     historial = [];
 
+
+    estatMissio10 = {
+
+        autenticada: false,
+
+        completada: false
+
+    };
+
+
     localStorage.removeItem(clauCaptures);
+
     localStorage.removeItem(clauClassificacions);
+
     localStorage.removeItem(clauHistorial);
+
+    localStorage.removeItem(clauMissio10);
+
 
     document.getElementById(
         "resultat-registre"
     ).textContent = "";
 
+
     document.getElementById(
         "codi-intrus"
     ).value = "";
 
+
+    document.getElementById(
+        "clau-recovery10"
+    ).value = "";
+
+
+    document.getElementById(
+        "resultat-recovery10"
+    ).textContent =
+        "STATUS: WAITING FOR RECOVERY KEY_ ▮";
+
+
+    const avisMissio10 =
+        document.getElementById("avis-missio10");
+
+    avisMissio10.classList.add("avis-error");
+
+
+    document.getElementById(
+        "boto-missio10"
+    ).textContent =
+        "[ 04 ] RECOVERY PROTOCOL";
+
+
     actualitzarCaptures();
 
-    console.log("SYSTEM: DADES DE PROVA ELIMINADES");
+    actualitzarMissio10();
+
+    actualitzarMissions();
+
+
+    console.log(
+        "SYSTEM: DADES DE PROVA ELIMINADES"
+    );
+
 }
 
 
@@ -615,7 +1394,8 @@ function reiniciarProves() {
 // INICI DEL PROGRAMA
 // =====================================
 
-// Connectar el formulari amb JavaScript
+
+// Formulari de registre d'intrusos
 
 document.getElementById("formulari-registre")
     .addEventListener("submit", function(event) {
@@ -623,41 +1403,77 @@ document.getElementById("formulari-registre")
         event.preventDefault();
 
         verificarIntrus();
+
     });
+
+
+// Formulari d'autenticació DAY_10
+
+document.getElementById("formulari-recovery10")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        autenticarMissio10();
+
+    });
+
+
+// Botó de confirmació DAY_10
+
+document.getElementById(
+    "boto-confirmar-reclassificacio10"
+).addEventListener("click", function() {
+
+    confirmarReclassificacio10();
+
+});
+
 
 // Ocultar els botons de prova en mode real
 
 if (!modeProva) {
 
-    const botoProva = document.getElementById("boto-prova");
+    const botoProva =
+        document.getElementById("boto-prova");
 
-    const botoTornar = document.getElementById(
-        "boto-tornar-inici"
-    );
+    const botoTornar =
+        document.getElementById("boto-tornar-inici");
+
 
     if (botoProva) {
+
         botoProva.style.display = "none";
+
     }
 
+
     if (botoTornar) {
+
         botoTornar.style.display = "none";
+
     }
+
 }
+
 
 // Mostrar la pantalla inicial adequada
 
-if (new Date() >= dataInici) {
+if (modeProva || new Date() >= dataInici) {
 
     mostrarPantalla("pantalla-menu");
 
 } else {
 
     mostrarPantalla("pantalla-inici");
+
 }
+
 
 // Comprovar les missions disponibles
 
 actualitzarMissions();
+
 
 // Iniciar el rellotge
 

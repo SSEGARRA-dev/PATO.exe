@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PATO.exe</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -92,6 +93,11 @@
             WARNING: CLASSIFIED FILES AVAILABLE
         </p>
 
+        <!-- AVÍS NOVA MISSIÓ DAY_10 -->
+        <p id="avis-missio10" class="avis-error oculta">
+            ERROR 403: AUTHENTICATION REQUIRED
+        </p>
+
         <div class="terminal">
             <p>C:\PATO&gt; ./menu</p>
             <h3>SELECCIONA UNA OPERACIÓ</h3>
@@ -111,6 +117,14 @@
                     hidden
                     onclick="mostrarPantalla('pantalla-arxius')">
                 [ 03 ] ARXIUS CLASSIFICATS
+            </button>
+
+            <!-- NOU BOTÓ DAY_10 -->
+            <button id="boto-missio10" type="button"
+                    class="boto-error"
+                    hidden
+                    onclick="mostrarPantalla('pantalla-missio10')">
+                [ 04 ] RECOVERY PROTOCOL
             </button>
 
         </div>
@@ -211,7 +225,7 @@
     </section>
 
 
-    <!-- PANTALLA D'ARXIUS CLASSIFICATS -->
+    <!-- PANTALLA D'ARXIUS CLASSIFICATS: DAY_04 -->
     <section id="pantalla-arxius" class="oculta">
 
         <h1>PATO.exe</h1>
@@ -326,9 +340,226 @@
 
     </section>
 
+
+    <!-- NOVA PANTALLA: DAY_10 -->
+    <section id="pantalla-missio10" class="oculta">
+
+        <h1>PATO.exe</h1>
+        <p>C:\PATO&gt; ./recover --authentication</p>
+
+        <h2>DAY_10 — RECOVERY PROTOCOL</h2>
+
+
+        <!-- FASE 1: AUTENTICACIÓ -->
+        <div id="fase-autenticacio10" class="terminal">
+
+            <h2 class="avis-error">
+                ERROR 403: ACCESS DENIED
+            </h2>
+
+            <p>SECURITY LEVEL: 04</p>
+            <p>AUTHENTICATION: FAILED</p>
+            <p>RECOVERY KEY: MISSING</p>
+            <p>CLASSIFICATION DATABASE: CORRUPTED</p>
+
+            <div class="instruccions-missio">
+
+                <p>
+                    La central ha recuperat un fragment
+                    del programa original.
+                </p>
+
+                <p>
+                    Per a reconstruir la clau d'accés,
+                    necessitaràs informació dels intrusos
+                    que ja estan sota la teua custòdia.
+                </p>
+
+                <p>
+                    Comprova els identificadors i la
+                    classificació física de tots els
+                    intrusos recuperats fins al DAY_09.
+                </p>
+
+                <p>
+                    Reconstruïx les dades del programa,
+                    executa'l i recupera la clau
+                    d'autenticació. ▮
+                </p>
+
+            </div>
+
+            <div class="arxiu-classificat">
+
+                <div class="info-arxiu">
+                    <h3>recovery.py</h3>
+                    <p>RECOVERED SOURCE CODE / INCOMPLETE</p>
+                </div>
+
+                <a class="boto-descarrega"
+                   href="missions/day10/recovery.py"
+                   download="recovery.py">
+                    [ RECUPERAR ARXIU ]
+                </a>
+
+            </div>
+
+            <p class="ajuda-recovery">
+                Si no disposes d'un intèrpret de Python,
+                pots utilitzar un entorn d'execució en línia.
+            </p>
+
+            <a class="boto-descarrega"
+               href="https://www.programiz.com/python-programming/online-compiler/"
+               target="_blank"
+               rel="noopener noreferrer">
+                [ PYTHON TERMINAL EXTERN ]
+            </a>
+
+            <form id="formulari-recovery10">
+
+                <label for="clau-recovery10">
+                    RECOVERY KEY:
+                </label>
+
+                <input type="text"
+                       id="clau-recovery10"
+                       placeholder="XXXXXX"
+                       maxlength="6"
+                       inputmode="numeric"
+                       pattern="[0-9]{6}"
+                       autocomplete="off"
+                       required>
+
+                <button type="submit">
+                    [ AUTENTICAR ]
+                </button>
+
+            </form>
+
+            <p id="resultat-recovery10" aria-live="polite">
+                STATUS: WAITING FOR RECOVERY KEY_ ▮
+            </p>
+
+        </div>
+
+
+        <!-- FASE 2: RECLASSIFICACIÓ -->
+        <div id="fase-reclassificacio10"
+             class="terminal oculta">
+
+            <p>[ OK ] RECOVERY KEY VALIDATED</p>
+            <p>[ OK ] AUTHENTICATION SUCCESSFUL</p>
+            <p>[ OK ] DATABASE RECOVERED</p>
+
+            <h2 class="avis-error">
+                CLASSIFICATION ERRORS DETECTED
+            </h2>
+
+            <p class="avis-missio">
+                PHYSICAL INTERVENTION REQUIRED
+            </p>
+
+            <div class="instruccions-missio">
+
+                <p>
+                    L'anàlisi de les dades recuperades
+                    ha revelat errors en la classificació
+                    d'alguns intrusos.
+                </p>
+
+                <p>
+                    Localitza els identificadors indicats
+                    i trasllada físicament cada intrús
+                    al seu nou nivell de contenció.
+                </p>
+
+                <p>
+                    No confirmes l'operació fins que
+                    hages completat els trasllats. ▮
+                </p>
+
+            </div>
+
+            <!-- LLISTA GENERADA DES DE JAVASCRIPT -->
+            <div id="llista-reclassificacions10"></div>
+
+            <button id="boto-confirmar-reclassificacio10"
+                    type="button">
+                [ CONFIRMAR RECLASSIFICACIÓ ]
+            </button>
+
+            <p id="resultat-reclassificacio10"
+               aria-live="polite">
+                STATUS: AWAITING PHYSICAL INTERVENTION_ ▮
+            </p>
+
+        </div>
+
+
+        <!-- FASE 3: PISTES DESBLOQUEJADES -->
+        <div id="fase-pistes10"
+             class="terminal oculta">
+
+            <h2>ACCESS GRANTED</h2>
+
+            <p>[ OK ] AUTHENTICATION COMPLETED</p>
+            <p>[ OK ] CLASSIFICATION UPDATED</p>
+            <p>[ OK ] LOCATION DATA RECOVERED</p>
+
+            <p class="avis-missio">
+                WARNING: 5 NOUS INTRUSOS DETECTATS
+            </p>
+
+            <div class="instruccions-missio">
+
+                <p>
+                    La reparació del sistema ha permés
+                    recuperar les dades de localització.
+                </p>
+
+                <p>
+                    Els cinc intrusos continuen actius.
+                    Procedix a la seua captura.
+                </p>
+
+            </div>
+
+            <!-- PISTES GENERADES DES DE JAVASCRIPT -->
+            <div id="llista-pistes10"></div>
+
+            <div class="instruccions-missio">
+
+                <p>
+                    La reparació ha sigut completada.
+                    No obstant això, la central ha detectat
+                    irregularitats que no pot explicar. ▮
+                </p>
+
+            </div>
+
+            <p class="avis-missio">
+                STATUS: UNKNOWN ACTIVITY DETECTED_
+            </p>
+
+            <button type="button"
+                    onclick="mostrarPantalla('pantalla-registre')">
+                [ REGISTRAR INTRUSOS ]
+            </button>
+
+        </div>
+
+
+        <button type="button"
+                onclick="mostrarPantalla('pantalla-menu')">
+            [ TORNAR AL MENÚ ]
+        </button>
+
+    </section>
+
 </main>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 
 </body>
 </html>
