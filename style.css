@@ -553,3 +553,14 @@ input:focus {
     }
 
 }
+#contingut-v7 a {color:#7fff95;display:inline-block;padding:12px;border:1px solid #397b47;}
+.bloc7{border:1px solid #397b47;padding:12px;margin:12px 0;text-align:left;}
+.paquet7{border-color:#bba35b;color:#e5c76b;}
+#menu-v7 button{display:block;margin:12px auto;width:100%;max-width:400px;}
+
+/* V7.3 — descàrregues i destinacions */
+.boto-descarrega, #contingut-v7 a[download] { color:#f2cf83; border-color:#b89b55; background:#19190b; text-decoration:none; white-space:normal; overflow-wrap:anywhere; }
+.boto-descarrega:hover, #contingut-v7 a[download]:hover { background:#f2cf83; color:#050b06; }
+.boto-descarrega:focus-visible, #contingut-v7 a[download]:focus-visible { outline:2px solid #f2cf83; outline-offset:3px; }
+.nova-destinacio { color:#f2cf83; background:#19190b; }
+#controls-prova { border-style:dashed; }

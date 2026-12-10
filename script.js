@@ -10,7 +10,7 @@
 const dataInici = new Date(2026, 11, 1, 0, 0, 0);
 
 // Canviar a false abans de publicar
-const modeProva = false;
+const modeProva = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) && new URLSearchParams(location.search).has("prova");
 
 // Dates d'activació de les missions especials
 const dataMissio04 = new Date(2026, 11, 4, 0, 0, 0);
@@ -96,6 +96,8 @@ const intrusos = {
 // =====================================
 // NIVELLS DE CLASSIFICACIÓ
 // =====================================
+
+Object.assign(intrusos, nousIntrusos);
 
 const nomsNivells = {
     0: "PENDENT DE CLASSIFICAR",
@@ -304,7 +306,7 @@ function actualitzarMissions() {
             avisMissio10.classList.remove("avis-error");
 
             botoMissio10.textContent =
-                "[ 04 ] RECOVERY REPORT";
+                "[ RECOVERY REPORT ]";
 
         } else if (estatMissio10.autenticada) {
 
@@ -599,6 +601,8 @@ function verificarIntrus() {
     }
 
 
+    if (typeof autoritzarNovaCaptura === "function" && !autoritzarNovaCaptura(codi)) { resultat.textContent = "ACCESS DENIED: completa el protocol del dia."; return; }
+
     // Comprovar duplicats
 
     if (captures.includes(codi)) {
@@ -637,6 +641,7 @@ function verificarIntrus() {
     }
 
 
+    if (typeof nivellTarda === "function") nivell = nivellTarda(codi, nivell);
     classificacions[codi] = nivell;
 
 
@@ -682,6 +687,7 @@ function verificarIntrus() {
     actualitzarCaptures();
 
     camp.value = "";
+    if(typeof avisCaptura7 === "function") avisCaptura7(codi);
 
 }
 
@@ -737,6 +743,7 @@ function reclassificarIntrus(codi, nouNivell) {
         codi: codi,
 
         accio: "RECLASSIFICACIÓ",
+        diaMissio: typeof diaMoviment !== "undefined" && diaMoviment ? diaMoviment : 10,
 
         data: new Date().toISOString(),
 
@@ -816,22 +823,22 @@ function actualitzarCaptures() {
 
     document.getElementById("nivell-1").textContent =
         nivell1.length + " INTRUSOS | ID: " +
-        (nivell1.join(", ") || "—");
+        (nivell1.sort((a,b)=>Number(a)-Number(b)).join(", ") || "—");
 
 
     document.getElementById("nivell-2").textContent =
         nivell2.length + " INTRUSOS | ID: " +
-        (nivell2.join(", ") || "—");
+        (nivell2.sort((a,b)=>Number(a)-Number(b)).join(", ") || "—");
 
 
     document.getElementById("nivell-3").textContent =
         nivell3.length + " INTRUSOS | ID: " +
-        (nivell3.join(", ") || "—");
+        (nivell3.sort((a,b)=>Number(a)-Number(b)).join(", ") || "—");
 
 
     document.getElementById("nivell-0").textContent =
         pendents.length + " PENDENTS | ID: " +
-        (pendents.join(", ") || "—");
+        (pendents.sort((a,b)=>Number(a)-Number(b)).join(", ") || "—");
 
 }
 
@@ -1373,7 +1380,7 @@ function reiniciarProves() {
     document.getElementById(
         "boto-missio10"
     ).textContent =
-        "[ 04 ] RECOVERY PROTOCOL";
+        "[ RECOVERY PROTOCOL ]";
 
 
     actualitzarCaptures();

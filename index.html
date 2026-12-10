@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PATO.exe</title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=73">
 </head>
 <body>
 
@@ -104,19 +104,20 @@
 
             <button type="button"
                     onclick="mostrarPantalla('pantalla-registre')">
-                [ 01 ] REGISTRE D'INTRUSOS
+                [ REGISTRE D'INTRUSOS ]
             </button>
 
             <button type="button"
                     onclick="mostrarPantalla('pantalla-quarantena')">
-                [ 02 ] CONTROL DE QUARANTENA
+                [ CONTROL DE QUARANTENA ]
             </button>
 
+            <div id="menu-historial"></div>
             <button id="boto-arxius" type="button"
                     class="boto-classificat"
                     hidden
                     onclick="mostrarPantalla('pantalla-arxius')">
-                [ 03 ] ARXIUS CLASSIFICATS
+                [ ARXIUS CLASSIFICATS ]
             </button>
 
             <!-- NOU BOTÓ DAY_10 -->
@@ -124,12 +125,13 @@
                     class="boto-error"
                     hidden
                     onclick="mostrarPantalla('pantalla-missio10')">
-                [ 04 ] RECOVERY PROTOCOL
+                [ RECOVERY PROTOCOL ]
             </button>
 
+        <div id="menu-v7"></div>
         </div>
-
-        <p class="estat-sistema">STATUS: ESPERANT ORDRES_</p>
+        <div id="controls-prova" class="terminal" hidden></div>
+<p class="estat-sistema">STATUS: ESPERANT ORDRES_</p>
 
         <button id="boto-tornar-inici" type="button"
                 onclick="mostrarPantalla('pantalla-inici')">
@@ -557,9 +559,12 @@
 
     </section>
 
+<section id="pantalla-v7" class="oculta"><h1>PATO.exe</h1><div id="contingut-v7" class="terminal"></div><button onclick="mostrarPantalla('pantalla-menu')">[ TORNAR ]</button></section>
 </main>
 
-<script src="script.js?v=6"></script>
+<script src="intrusos.js?v=73"></script>
+<script src="script.js?v=73"></script>
+<script src="missions.js?v=73"></script>
 
 </body>
 </html>
