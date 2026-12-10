@@ -200,7 +200,7 @@ const nousIntrusos = {
     "nivell": 1,
     "figura": "Ànec original",
     "color": "Groc",
-    "pista": "On els misteris dels carrers de Londres esperen ser resolts."
+    "pista": "On els records es retallen, els fragments s’unixen i les històries prenen forma, sota el control habitual de l’agent Segarra."
   },
   "267": {
     "dia": 18,
@@ -368,7 +368,7 @@ const nousIntrusos = {
     "nivell": 3,
     "figura": "Flamenc",
     "color": "préssec",
-    "pista": "En una illa on els tresors poden desaparéixer davall de l’aigua."
+    "pista": "On els misteris dels carrers de Londres esperen ser resolts i la deducció és la millor arma."
   },
   "284": {
     "dia": 21,
