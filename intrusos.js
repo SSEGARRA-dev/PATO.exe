@@ -10,7 +10,7 @@ const nousIntrusos = {
     "dia": 13,
     "nivell": 3,
     "figura": "Corona",
-    "color": "blau",
+    "color": "rosa",
     "pista": "En un recipient que participa en els rituals de calma de l’operador."
   },
   "209": {
@@ -143,7 +143,7 @@ const nousIntrusos = {
     "dia": 17,
     "nivell": 2,
     "figura": "Gosset",
-    "color": "negre",
+    "color": "rosa",
     "pista": "Entre les peces que protegixen els peus."
   },
   "813": {
@@ -290,7 +290,7 @@ const nousIntrusos = {
     "dia": 19,
     "nivell": 3,
     "figura": "Axolot",
-    "color": "verd clar / brànquies roses",
+    "color": "rosa / brànquies blaves",
     "pista": "Entre materials que transformen idees en objectes."
   },
   "746": {
@@ -479,7 +479,7 @@ const nousIntrusos = {
     "dia": 23,
     "nivell": 2,
     "figura": "Barret de Nadal",
-    "color": "blanc",
+    "color": "groc",
     "pista": "En una creació del mateix operador, capaç de transformar ones invisibles en sons."
   },
   "387": {
