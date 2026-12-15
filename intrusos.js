@@ -60,14 +60,14 @@ const nousIntrusos = {
     "nivell": 1,
     "figura": "Bolet",
     "color": "taronja",
-    "pista": "Pendent de definir."
+    "pista": "Entre exemplars de la seua mateixa espècie, en un entorn de baixa temperatura."
   },
   "529": {
     "dia": 14,
     "nivell": 2,
     "figura": "Ànec original",
     "color": "Groc",
-    "pista": "Davall d’una caixa que amaga una aventura."
+    "pista": "Davall del dispositiu que transforma el pa en esmorzars cruixents."
   },
   "682": {
     "dia": 15,
@@ -445,7 +445,7 @@ const nousIntrusos = {
     "nivell": 2,
     "figura": "Ànec original",
     "color": "Groc",
-    "pista": "En un refugi de descans a l’aire lliure."
+    "pista": "Darrere d’uns rostres que recorden els habitants de la selva, però que mai han tingut vida pròpia."
   },
   "349": {
     "dia": 22,
