@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PATO.exe - FINAL SIMULATION_024</title>
+
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="css/style.css?v=20261223">
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="../../final24-config.js?v=20261223"></script>
+    <script src="js/script.js?v=20261223"></script>
+</head>
+
+<body onload="iniciarJuego()">
+
+<div id="contenedor">
+
+    <!-- Cabecera del juego -->
+    <header>
+        <h1>PATO.exe</h1>
+        <h2>FINAL SIMULATION_024</h2>
+
+        <p id="mensaje">
+            Supera les tres fases i recupera el senyal.
+        </p>
+    </header>
+
+    <!-- Panel de información -->
+    <div id="marcadores">
+
+        <div class="marcador">
+            Vides
+            <span id="vidas">3</span>
+        </div>
+
+        <div class="marcador">
+            Moviments
+            <span id="puntuacion">100</span>
+        </div>
+
+        <div class="marcador">
+            Temps
+            <span id="tiempo">01:00</span>
+        </div>
+
+    </div>
+
+    <div id="guia-fragment"><span class="icona-fragment" aria-hidden="true">✚</span> Recupera la creu (fragment) i entra al portal de l’extrem inferior dret.</div>
+    <h2 id="fase"></h2><button id="iniciar" onclick="començar()">INICIAR FASE</button><p>FRAGMENTS: <strong id="fragments">0/3</strong></p>
+    <p id="nivell0">ANOMALIA — PENDENT</p><p id="nivell1">AÏLLAMENT — PENDENT</p><p id="nivell2">QUARANTENA — PENDENT</p>
+    <section id="transmissio" hidden><h2>TRANSMISSIÓ RECUPERADA</h2><p id="clau-senyal"></p><p>Introduïx la clau en el terminal PATO.exe.</p><a class="retorn" href="../../index.html?day24">TORNAR AL PROTOCOL</a></section>
+    <!-- Tablero del juego -->
+    <canvas id="miCanvas" width="600" height="600">
+        Tu navegador no permite utilizar Canvas.
+    </canvas>
+
+    <div id="controls-tactils" aria-label="Controls de moviment">
+        <button type="button" class="fletxa amunt" data-key="ArrowUp" aria-label="Amunt">↑</button>
+        <button type="button" class="fletxa esquerra" data-key="ArrowLeft" aria-label="Esquerra">←</button>
+        <button type="button" class="fletxa avall" data-key="ArrowDown" aria-label="Avall">↓</button>
+        <button type="button" class="fletxa dreta" data-key="ArrowRight" aria-label="Dreta">→</button>
+    </div>
+    <!-- Leyenda de los elementos -->
+    <div id="leyenda">
+        <span class="amarillo">● Intrús</span>
+        <span class="gris">■ Guardià fix</span>
+        <span class="taronja">■ Guardià mòbil</span>
+        <span class="morado">✚ Fragment</span>
+        <span class="verde">■ Portal obert</span>
+    </div>
+
+    <!-- Instrucciones -->
+    <p id="instrucciones">
+        Utilitza les fletxes de la pantalla o el teclat (W, A, S, D). Mantín premuda una fletxa per a avançar. Recupera la creu blanca dins del cercle en cada fase i arriba al portal de baix a la dreta. Si encara no tens el fragment, el portal està tancat. Els guardians taronja es mouen. Les tres vides són compartides.
+    </p>
+
+    <!-- Botón de reinicio -->
+    <button id="reiniciar" onclick="reiniciar()">
+        REINICIAR SIMULACIÓ
+    </button>
+    <a class="retorn" href="../../index.html?day24">TORNAR AL PROTOCOL</a>
+
+</div>
+
+</body>
+</html>

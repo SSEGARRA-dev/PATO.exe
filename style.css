@@ -564,3 +564,25 @@ input:focus {
 .boto-descarrega:focus-visible, #contingut-v7 a[download]:focus-visible { outline:2px solid #f2cf83; outline-offset:3px; }
 .nova-destinacio { color:#f2cf83; background:#19190b; }
 #controls-prova { border-style:dashed; }
+
+/* DAY_24 — protocol final, sense alterar les pantalles anteriors */
+#contingut-v7 .final24-camp {
+    width: min(100%, 210px);
+    box-sizing: border-box;
+    font-size: 18px;
+}
+#contingut-v7 .final24-alerta {color:#ff8585; font-weight:bold;}
+#contingut-v7 .final24-status {color:#7fff95; margin-top:22px;}
+#contingut-v7 .final24-ruta {display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:13px;}
+#contingut-v7 .final24-nivell {padding:4px 6px; border:1px solid currentColor; line-height:1.4;}
+#contingut-v7 .nivell-final-3 {color:#ff8585;}
+#contingut-v7 .nivell-final-2 {color:#f2cf83;}
+#contingut-v7 .nivell-final-1 {color:#7fff95;}
+#contingut-v7 .nivell-final-0 {color:#a6adb0;}
+#contingut-v7 details {border:1px solid #397b47; padding:12px; margin:14px 0; text-align:left;}
+#contingut-v7 summary {cursor:pointer; color:#7fff95; overflow-wrap:anywhere;}
+#contingut-v7 .final24-simbols {font-size:26px; letter-spacing:4px; text-align:center;}
+@media (max-width:600px) {
+    #contingut-v7 .final24-ruta {font-size:11px;}
+    #contingut-v7 .final24-nivell {padding:3px;}
+}

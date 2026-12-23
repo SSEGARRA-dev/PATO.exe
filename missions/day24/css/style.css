@@ -1,0 +1,195 @@
+/* ESTILOS GENERALES */
+
+body {
+    background-color: #101c19;
+    color: #d4e8db;
+    font-family: "Courier New", monospace;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+#contenedor {
+    width: 600px;
+    max-width: 100%;
+    margin: auto;
+}
+
+
+/* CABECERA */
+
+header {
+    background-color: #1b3028;
+    border: 2px solid #527b63;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #92efad;
+    font-size: 36px;
+    margin: 0;
+}
+
+h2 {
+    color: #a2cbb2;
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: uppercase;
+    margin: 5px;
+}
+
+#mensaje {
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 34px;
+}
+
+
+/* MARCADORES */
+
+#marcadores {
+    display: flex;
+    justify-content: space-around;
+    background-color: #294237;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.marcador {
+    width: 33%;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.marcador span {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+#vidas {
+    color: #ff8585;
+}
+
+#puntuacion,
+#tiempo {
+    color: #a5ffae;
+}
+
+
+/* TABLERO */
+
+#miCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid #527b63;
+    box-sizing: border-box;
+}
+
+
+/* LEYENDA */
+
+#leyenda {
+    display: flex;
+    justify-content: space-around;
+    background-color: #1b3028;
+    padding: 12px 4px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.amarillo {
+    color: #ffe064;
+}
+
+.gris {
+    color: #aab9ba;
+}
+
+.morado {
+    color: #d6a0f4;
+}
+
+.verde {
+    color: #92efad;
+}
+
+
+/* INSTRUCCIONES */
+
+#instrucciones {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* BOTÓN */
+
+button {
+    background-color: #92efad;
+    color: #101c19;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #c1ffd2;
+}
+
+#transmissio {border: 2px solid #92efad; padding: 16px; margin: 12px 0; color: #92efad;}
+#nivell0,#nivell1,#nivell2 {display:inline-block;font-size:12px;margin:5px;}
+
+/* Controls tàctils — DAY_24 */
+#controls-tactils {
+    display:grid;
+    grid-template-columns:repeat(3, 58px);
+    grid-template-rows:repeat(2, 48px);
+    gap:6px;
+    justify-content:center;
+    margin:10px auto;
+    touch-action:none;
+    user-select:none;
+}
+.fletxa {padding:0; font-size:26px; border:1px solid #527b63; touch-action:none;}
+.fletxa:active {background:#fff;}
+.amunt {grid-column:2;grid-row:1;}
+.esquerra {grid-column:1;grid-row:2;}
+.avall {grid-column:2;grid-row:2;}
+.dreta {grid-column:3;grid-row:2;}
+.retorn {display:block; color:#92efad; border:1px solid #527b63; padding:12px; margin:10px auto; text-decoration:none;}
+@media (max-width:600px){
+    body{padding:8px;}
+    header{padding:5px;margin-bottom:5px;}
+    h1{font-size:23px;}
+    h2{font-size:13px;}
+    #mensaje{min-height:0;font-size:12px;margin:4px;}
+    #marcadores{padding:5px;margin:5px 0;}
+    .marcador{font-size:11px;}
+    .marcador span{font-size:17px;margin-top:3px;}
+    #iniciar{padding:7px 14px;}
+    #fragments{font-size:13px;}
+    #contenedor>p{margin:5px 0;}
+    #nivell0,#nivell1,#nivell2{font-size:10px;margin:2px 3px;}
+    #leyenda{font-size:11px;padding:5px 2px;}
+    #miCanvas{width:min(100%, 46dvh);height:auto;margin:auto;}
+    #controls-tactils{margin:5px auto;grid-template-rows:repeat(2,44px);}
+}
+
+#guia-fragment {font-size:13px; padding:8px; line-height:1.4; color:#b9ffca;}
+.icona-fragment {display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%; background:#db6666; color:white; font-size:18px; vertical-align:middle;}
+#leyenda {flex-wrap:wrap; gap:6px;}
+.taronja {color:#d69a58;}
+@media (max-width:600px) {#guia-fragment{font-size:11px;padding:4px;}}
